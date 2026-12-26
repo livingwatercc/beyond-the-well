@@ -37,7 +37,6 @@ header img{width:104px;margin:auto}
 .go{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:10px 20px 0}
 .go a{display:flex;width:100%;max-width:100%;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:8px 20px;border-radius:29px;font-size:17px}
 .go svg{width:20px;height:20px;flex:none}
-.go a:active{transform:scale(.98)}
 #watch{background:var(--green);color:var(--white)}
 #listen{background:var(--gold);color:var(--ink)}
 </style>
@@ -105,7 +104,6 @@ nav a:last-child{border:0}
 nav svg{width:24px;height:24px;fill:currentColor}
 nav b{font:400 30px/1.1 "Instrument Serif",Georgia,serif}
 nav span{font-size:14px;color:#4d5a55;overflow-wrap:anywhere;text-align:right}
-nav a:active{opacity:.6}
 @media(max-width:359px){nav{padding-inline:20px}nav a{gap:10px}nav b{font-size:25px}nav span{font-size:13px}}
 </style>
 <nav aria-label="More links">
@@ -130,5 +128,50 @@ footer small{display:block;margin-top:14px;text-wrap:balance;font:italic 400 24p
 </footer>
 
 </main>
+
+<!-- MOVEMENT. Delete from here to END MOVEMENT for a still page. -->
+<style>
+@media(prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes ring{0%,55%{box-shadow:0 0 0 0 #033f3f73}85%,to{box-shadow:0 0 0 14px #033f3f00}}
+@keyframes nudge{0%,60%,to{transform:none}72%{transform:translateX(4px)}84%{transform:none}}
+@keyframes sway{0%,70%,to{transform:none}77%{transform:rotate(-12deg)}85%{transform:rotate(10deg)}92%{transform:rotate(-5deg)}}
+@keyframes drift{from{transform:scale(1.12) translate(-2%,-2%)}to{transform:scale(1.24) translate(3%,3%)}}
+@keyframes drop{to{transform:scale(1);opacity:0}}
+header{animation:rise .7s ease-out backwards}
+#art{animation:rise .8s .1s ease-out backwards}
+#watch{animation:rise .7s .3s ease-out backwards,ring 4s 1.6s infinite}
+#listen{animation:rise .7s .42s ease-out backwards}
+#watch svg{animation:nudge 4s 1.6s infinite}
+#listen svg{animation:sway 6s 3s infinite}
+footer img{animation:drift 14s ease-in-out infinite alternate}
+.wait{opacity:0;transform:translateY(20px)}
+.seen{transition:opacity .6s ease-out,transform .6s ease-out}
+nav svg,nav b{transition:transform .3s cubic-bezier(.2,1.8,.4,1)}
+nav a:active svg{transform:scale(1.25) rotate(-8deg)}
+nav a:active b{transform:translateX(6px)}
+.go a,#more p a{transition:scale .3s cubic-bezier(.2,1.8,.4,1)}
+.go a:active,#more p a:active{scale:.95}
+}
+.go a,#more p a{position:relative;overflow:hidden}
+.drop{position:absolute;border-radius:50%;background:#fff6;transform:scale(0);pointer-events:none;animation:drop .7s ease-out forwards}
+</style>
+<script>
+if(matchMedia('(prefers-reduced-motion:no-preference)').matches){
+  /* A water ripple spreads from wherever a button is touched. */
+  addEventListener('pointerdown',e=>{
+    const b=e.target.closest('.go a,#more p a'); if(!b)return;
+    const r=b.getBoundingClientRect(), s=r.width*2, d=document.createElement('span');
+    d.className='drop'; d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
+    b.append(d); setTimeout(()=>d.remove(),800);
+  });
+  /* Links and closing lines float up as they scroll into view. */
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(list=>list.forEach(x=>{if(x.isIntersecting){x.target.classList.add('seen');x.target.classList.remove('wait');io.unobserve(x.target)}}),{threshold:.15});
+    document.querySelectorAll('nav a,#more article,footer p,footer small').forEach(n=>{n.classList.add('wait');io.observe(n)});
+  }
+}
+</script>
+<!-- END MOVEMENT -->
 </body>
 </html>
