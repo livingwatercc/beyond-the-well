@@ -148,6 +148,11 @@ footer img{animation:drift 14s ease-in-out infinite alternate}
 .wait{opacity:0;transform:translateY(20px)}
 .seen{transition:opacity .6s ease-out,transform .6s ease-out}
 nav svg,nav b{transition:transform .3s cubic-bezier(.2,1.8,.4,1)}
+@media(hover:hover){
+.go a:hover,#more p a:hover{scale:1.03}
+nav a:hover svg{transform:scale(1.2) rotate(-8deg)}
+nav a:hover b{transform:translateX(8px)}
+}
 nav a:active svg{transform:scale(1.25) rotate(-8deg)}
 nav a:active b{transform:translateX(6px)}
 .go a,#more p a{transition:scale .3s cubic-bezier(.2,1.8,.4,1)}
