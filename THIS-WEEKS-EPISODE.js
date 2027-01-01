@@ -12,6 +12,14 @@
 const EPISODES = [
 
   {
+    number:  "2",
+    title:   "After Everything I’ve Done?",
+    artwork: "img/david.jpg",
+    youtube: "https://youtu.be/jfRpvjaBGaQ",
+    listen:  "https://www.buzzsprout.com/2670583/episodes/20249380"
+  },
+
+  {
     number:  "1",
     title:   "What If I’m Never Enough?",
     artwork: "img/episode-1.jpg",
